@@ -28,13 +28,12 @@ export function PlacesList({ universePlaces, thumbnails }: PlacesListArgs) {
     return (
         <div className="places-list">
             {universePlaces.data.map((placeInfo, index) => (
-                <div className="place-container">
+                <div className="place-container" key={index}>
                     <Place
                         name={placeInfo.name}
                         description={placeInfo.description}
                         placeId={placeInfo.id}
                         thumbnail={getPlaceThumbnail(placeInfo.id, thumbnails)}
-                        key={index}
                     />
                 </div>
             ))}
