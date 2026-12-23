@@ -16,7 +16,11 @@ export function Place({ placeId, thumbnail, name, description }: PlaceArgs) {
     return (
         <div className="place">
             <h1>
-                "{name}" (<a href={getGamePage(placeId)}>{placeId}</a>)
+                "{name}" (
+                <a target="_blank" href={getGamePage(placeId)}>
+                    {placeId}
+                </a>
+                )
             </h1>
             <img
                 className="thumbnail"
