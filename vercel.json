@@ -1,0 +1,17 @@
+{
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "rewrites": [
+        {
+            "source": "/roblox/apis/:path*",
+            "destination": "https://apis.roblox.com/:path*"
+        },
+        {
+            "source": "/roblox/develop/:path*",
+            "destination": "https://develop.roblox.com/:path*"
+        },
+        {
+            "source": "/roblox/thumbnails/:path*",
+            "destination": "https://thumbnails.roblox.com/:path*"
+        }
+    ]
+}
