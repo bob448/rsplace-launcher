@@ -30,7 +30,10 @@ export function AppBody() {
         <div className="center block body-div">
             <div className="universe-box">
                 <div className="universe-header">
-                    <a href={getGamePage(placeId)} className="back-button">
+                    <a
+                        href={getGamePage(placeId)}
+                        className="hollow-button back-button"
+                    >
                         Back
                     </a>
                     <h1>Universe {universeId}:</h1>

@@ -1,37 +1,30 @@
-.message {
-    position: absolute;
+.message-box {
     display: flex;
+    flex-direction: column;
 
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: 0;
-
-    text-align: center;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    text-align: center;
 
-    & > p {
-        font-family: monospace;
+    p {
         font-size: large;
+        margin: 0px;
+    }
+    .back-button {
+        width: fit-content;
+        margin-top: 10px;
+    }
 
-        margin-left: 30px;
-        margin-right: 30px;
+    border-style: solid;
+    border-radius: 15px;
+    border-width: 2px;
 
-        border-style: solid;
-        border-radius: 15px;
-        border-width: 2px;
+    padding: 10px 20px;
 
-        padding-left: 30px;
-        padding-right: 30px;
-        padding-top: 10px;
-        padding-bottom: 10px;
-
-        &.error {
-            border-color: crimson;
-        }
-        &.warn {
-            border-color: orange;
-        }
+    &.error {
+        border-color: crimson;
+    }
+    &.warn {
+        border-color: orange;
     }
 }

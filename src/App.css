@@ -1,0 +1,27 @@
+.hollow-button {
+    box-sizing: border-box;
+    height: fit-content;
+
+    font-size: large;
+    text-decoration: none;
+
+    color: white;
+
+    padding: 3px 10px;
+
+    border: 2px solid white;
+    border-radius: 6px;
+
+    text-align: center;
+
+    transition: transform 200ms ease;
+}
+.hollow-button:hover {
+    transform: scale(1.1);
+}
+a.hollow-button:hover {
+    color: white; /* remove default 'a' hover color */
+}
+.hollow-button:active {
+    transform: scale(0.9);
+}

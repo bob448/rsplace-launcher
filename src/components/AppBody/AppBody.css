@@ -25,30 +25,7 @@
         justify-content: center;
 
         & > .back-button {
-            display: inline-block;
-            box-sizing: border-box;
-            height: fit-content;
-
-            font-size: large;
-            text-decoration: none;
-
-            color: white;
-
-            padding: 3px 10px;
-
-            border: 2px solid white;
-            border-radius: 6px;
-
             align-self: flex-start;
-            text-align: center;
-
-            transition: transform 200ms ease;
-        }
-        & > .back-button:hover {
-            transform: scale(1.1);
-        }
-        & > .back-button:active {
-            transform: scale(0.9);
         }
     }
 }
