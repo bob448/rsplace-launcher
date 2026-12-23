@@ -13,5 +13,10 @@
             "source": "/roblox/thumbnails/:path*",
             "destination": "https://thumbnails.roblox.com/:path*"
         }
+    ],
+    "routes": [
+        {
+            "source": "/*"
+        }
     ]
 }
