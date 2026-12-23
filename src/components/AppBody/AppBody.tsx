@@ -13,6 +13,7 @@ import { ErrorMessage } from "../ErrorMessage/ErrorMessage.tsx";
 import { NotFoundMessage } from "../ErrorMessage/NotFoundMessage.tsx";
 import "./AppBody.css";
 import { PlacesList } from "../PlacesList/PlacesList.tsx";
+import { getGamePage } from "../../utils/robloxLink.ts";
 
 const placeId = getPlaceId();
 let universeId: number | undefined;
@@ -28,7 +29,12 @@ export function AppBody() {
     return (
         <div className="center block body-div">
             <div className="universe-box">
-                <h1>Universe {universeId}:</h1>
+                <div className="universe-header">
+                    <a href={getGamePage(placeId)} className="back-button">
+                        Back
+                    </a>
+                    <h1>Universe {universeId}:</h1>
+                </div>
                 <hr />
                 <PlacesList
                     thumbnails={thumbnailBatch!}

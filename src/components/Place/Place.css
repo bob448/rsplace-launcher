@@ -4,15 +4,85 @@
 
     justify-content: center;
     align-items: center;
+    text-align: center;
 
     border: 2px solid;
     border-radius: 5px;
 
-    padding: 10px;
-    max-width: 700px;
-}
-.thumbnail {
+    padding: 15px;
+
+    box-sizing: border-box;
+
     width: 100%;
+
+    .thumbnail {
+        max-width: 400px;
+        width: 100%;
+    }
+
+    .play-button {
+        img {
+            width: 30px;
+
+            transition: transform 200ms ease;
+        }
+
+        display: block;
+
+        text-align: center;
+        align-content: center;
+
+        background-image: linear-gradient(
+            40deg,
+            var(--play-button-gradient-color1),
+            var(--play-button-gradient-color2)
+        );
+        border-radius: 5px;
+
+        margin-top: 10px;
+
+        height: 50px;
+        width: 100%;
+
+        transition:
+            --play-button-gradient-color1 300ms ease,
+            --play-button-gradient-color2 300ms ease;
+    }
+    .play-button:hover {
+        --play-button-gradient-color1: cornflowerblue;
+        --play-button-gradient-color2: rgb(155, 224, 141);
+
+        img {
+            transform: scale(1.1);
+        }
+    }
+    .play-button:active {
+        img {
+            transform: scale(0.9);
+        }
+    }
+
+    .error-hint {
+        color: rgb(255, 76, 76);
+        margin-top: 3px;
+    }
+
+    .description-box {
+        display: block;
+        text-align: center;
+
+        box-sizing: border-box;
+
+        font-size: large;
+
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 5px;
+
+        padding: 0px 10px;
+        margin-top: 10px;
+
+        width: 100%;
+    }
 }
 
 @property --play-button-gradient-color1 {
@@ -24,55 +94,4 @@
     syntax: "<color>";
     initial-value: rgb(177, 203, 218);
     inherits: false;
-}
-.play-button {
-    img {
-        width: 30px;
-    }
-
-    display: block;
-
-    text-align: center;
-    align-content: center;
-
-    background-image: linear-gradient(
-        40deg,
-        var(--play-button-gradient-color1),
-        var(--play-button-gradient-color2)
-    );
-    border-radius: 5px;
-
-    margin-top: 10px;
-
-    height: 50px;
-    width: 100%;
-
-    transition:
-        --play-button-gradient-color1 300ms ease,
-        --play-button-gradient-color2 300ms ease;
-}
-.play-button:hover {
-    --play-button-gradient-color1: cornflowerblue;
-    --play-button-gradient-color2: rgb(155, 224, 141);
-}
-
-.error-hint {
-    color: rgb(255, 76, 76);
-    margin-top: 3px;
-}
-.description-box {
-    display: block;
-    text-align: center;
-
-    box-sizing: border-box;
-
-    font-size: large;
-
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: 5px;
-
-    padding: 0px 10px;
-    margin-top: 10px;
-
-    width: 100%;
 }

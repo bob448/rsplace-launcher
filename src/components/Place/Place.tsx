@@ -23,9 +23,9 @@ export function Place({ placeId, thumbnail, name, description }: PlaceArgs) {
                 )
             </h1>
             <img
-                className="thumbnail"
                 src={thumbnail ?? contentDeletedImage}
                 alt="Game thumbnail"
+                className="thumbnail"
             />
             <p className="error-hint" hidden={thumbnail != undefined}>
                 Thumbnail was not found.

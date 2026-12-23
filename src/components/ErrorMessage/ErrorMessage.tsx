@@ -11,7 +11,7 @@ interface ErrorMessageArgs {
 export function ErrorMessage({ type, msg }: ErrorMessageArgs) {
     return (
         <div className="message">
-            <p className={`message-text ${type ?? "error"}`}>
+            <p className={type?.toString() ?? "error"}>
                 {msg ?? "Unknown error."}
             </p>
         </div>

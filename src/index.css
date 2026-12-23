@@ -7,9 +7,24 @@ body {
     margin: 0;
     padding: 0;
 }
+
 a {
     color: skyblue;
+
+    transition: color 200ms ease;
 }
+a:hover {
+    color: rgb(46, 181, 235);
+}
+
+hr {
+    text-align: center;
+    width: 100%;
+
+    border: none;
+    border-top: 1px solid white;
+}
+
 .center.block {
     display: flex;
 
