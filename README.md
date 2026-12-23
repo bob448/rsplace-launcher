@@ -4,6 +4,8 @@ Explore hidden roblox subplaces with **no download**.
 
 Simply replace `www.roblox.com` with the launcher website and it automatically gathers every subplace where you can then check them out.
 
+**Also look at the [extension](https://github.com/bob448/rsplace-launcher-ext) which does it automatically for you**
+
 ## Building:
 
 - You need node and pnpm for this.
