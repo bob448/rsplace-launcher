@@ -1,0 +1,32 @@
+.universe-box {
+    display: flex;
+    flex-direction: column;
+
+    text-align: center;
+    font-family: monospace;
+
+    box-sizing: border-box;
+    padding: 10px 10px;
+
+    min-width: calc(100% - 600px);
+    height: calc(100% - 30px);
+
+    border-style: solid;
+    border-radius: 20px;
+
+    background-color: black;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+.body-div {
+    padding: 0px 10px;
+}
+
+hr {
+    text-align: center;
+    width: 100%;
+
+    border: none;
+    border-top: 1px solid white;
+}

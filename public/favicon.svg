@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="158.62143mm"
+   height="150.84183mm"
+   viewBox="0 0 158.62143 150.84183"
+   version="1.1"
+   id="svg1"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm">
+    <inkscape:page
+       x="0"
+       y="0"
+       width="158.62143"
+       height="150.84183"
+       id="page2"
+       margin="0"
+       bleed="0" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1">
+    <linearGradient
+       id="linearGradient12"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#8f8f8f;stop-opacity:1;"
+         offset="0"
+         id="stop13" />
+      <stop
+         style="stop-color:#1e1e1e;stop-opacity:1;"
+         offset="1"
+         id="stop14" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient6"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#000000;stop-opacity:1;"
+         offset="0"
+         id="stop5" />
+      <stop
+         style="stop-color:#a4a4a4;stop-opacity:1;"
+         offset="1"
+         id="stop6" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient3"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#000000;stop-opacity:1;"
+         offset="0"
+         id="stop3" />
+      <stop
+         style="stop-color:#a4a4a4;stop-opacity:1;"
+         offset="1"
+         id="stop4" />
+    </linearGradient>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient6"
+       id="linearGradient4"
+       x1="50.168369"
+       y1="120.56188"
+       x2="159.83167"
+       y2="176.43813"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(-61.755794,28.155564)" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3"
+       id="linearGradient5"
+       gradientUnits="userSpaceOnUse"
+       x1="48.781334"
+       y1="123.46985"
+       x2="161.21869"
+       y2="173.53018"
+       gradientTransform="matrix(0.40095086,0,0,0.40095086,1.1443689,117.11437)" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient12"
+       id="linearGradient14"
+       x1="146.39731"
+       y1="196.12222"
+       x2="63.602627"
+       y2="100.87784"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(-61.755794,28.155564)" />
+  </defs>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-25.689288,-73.079086)">
+    <g
+       id="g14"
+       inkscape:label="roblox logo">
+      <rect
+         style="opacity:1;fill:url(#linearGradient14);stroke:url(#linearGradient4);stroke-width:5;stroke-dasharray:none"
+         id="rect1"
+         width="121.2"
+         height="107.4"
+         x="-17.355793"
+         y="122.95557"
+         inkscape:label="outer"
+         transform="rotate(-21.507851)" />
+      <rect
+         style="opacity:1;fill:#ffffff;fill-opacity:1;stroke:url(#linearGradient5);stroke-width:5;stroke-dasharray:none"
+         id="rect4"
+         width="48.595001"
+         height="43.062122"
+         x="18.946583"
+         y="155.12451"
+         inkscape:label="inner"
+         transform="rotate(-21.507851)" />
+    </g>
+  </g>
+</svg>

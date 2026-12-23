@@ -1,0 +1,37 @@
+.message {
+    position: absolute;
+    display: flex;
+
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+}
+
+.message-text {
+    font-family: monospace;
+    font-size: large;
+
+    margin-left: 30px;
+    margin-right: 30px;
+
+    border-style: solid;
+    border-radius: 15px;
+    border-width: 2px;
+
+    padding-left: 30px;
+    padding-right: 30px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+
+    &.error {
+        border-color: crimson;
+    }
+    &.warn {
+        border-color: orange;
+    }
+}
