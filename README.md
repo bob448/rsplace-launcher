@@ -6,14 +6,6 @@ Simply replace `www.roblox.com` with the launcher website and it automatically g
 
 **Also look at the [extension](https://github.com/bob448/rsplace-launcher-ext) which does it automatically for you**
 
-## Installing:
-
-Since this extension is not yet on the chrome web store, you will have to use an alternative installation method:
-
-- Go to chrome extensions and enable developer mode.
-- Drag and drop the extension `.crx` to install it.
-- Or if you have an unpacked file, (from building it yourself) just click on `Load unpacked` and select the unpacked extension directory.
-
 ## Building:
 
 - You need node and pnpm for this.
