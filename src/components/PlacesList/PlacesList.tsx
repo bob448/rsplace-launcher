@@ -1,10 +1,15 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useState, useEffect, type ReactNode } from "react";
 import type {
     PlaceServersItem,
     ThumbnailBatchResponse,
 } from "../../rapi/schema.ts";
-import { getAllPlaceServers, type UniverseInfo } from "../../rapi/wrappers.tsx";
+import {
+    getAllPlaceServers,
+    placeServersDelay,
+    type UniverseInfo,
+} from "../../rapi/wrappers.tsx";
 import { sleep } from "../../utils/sleep.ts";
 import type {
     PlaceServersData,
@@ -83,7 +88,7 @@ export function PlacesList({
             });
         })();
     }
-    function onPlaceServersLoadingDataChanged() {
+    async function onPlaceServersLoadingDataChanged() {
         const hasId =
             universeInfo &&
             universeInfo.places &&
@@ -97,37 +102,34 @@ export function PlacesList({
         const newFoundServers = new Map(placeServersData.servers);
         const storedFoundServers = placeServersData.servers.get(id) || [];
 
-        (async () => {
-            for await (const foundServers of placeServersLoadingData.placeServersGenerator!) {
-                newFoundServers.set(id, [
-                    ...storedFoundServers,
-                    ...foundServers,
-                ]);
+        for await (const foundServers of placeServersLoadingData.placeServersGenerator!) {
+            newFoundServers.set(id, [...storedFoundServers, ...foundServers]);
 
-                setPlaceServersData({
-                    loading: placeServersData.loading.includes(id)
-                        ? placeServersData.loading.filter(
-                              (loadingId) => loadingId != id,
-                          )
-                        : placeServersData.loading,
-                    servers: newFoundServers,
-                });
-            }
-
-            // avoid server list rate limit
-            await sleep(500);
-
-            setPlaceServersLoadingData({
-                placeIndex: placeServersLoadingData.placeIndex + 1,
-                placeServersGenerator: getPlaceServersGenerator(
-                    placeServersLoadingData.placeIndex + 1,
-                ),
+            setPlaceServersData({
+                loading: placeServersData.loading.includes(id)
+                    ? placeServersData.loading.filter(
+                          (loadingId) => loadingId != id,
+                      )
+                    : placeServersData.loading,
+                servers: newFoundServers,
             });
-        })();
+        }
+
+        // avoid server list rate limit
+        await sleep(placeServersDelay);
+
+        setPlaceServersLoadingData({
+            placeIndex: placeServersLoadingData.placeIndex + 1,
+            placeServersGenerator: getPlaceServersGenerator(
+                placeServersLoadingData.placeIndex + 1,
+            ),
+        });
     }
 
     useEffect(onUniverseInfoChanged, [universeInfo]);
-    useEffect(onPlaceServersLoadingDataChanged, [placeServersLoadingData]);
+    useEffect(() => {
+        onPlaceServersLoadingDataChanged();
+    }, [placeServersLoadingData]);
 
     return (
         <div className="places-list">

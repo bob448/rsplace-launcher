@@ -195,6 +195,8 @@ export async function getPlaceServers(
     return (await response.json()) as PlaceServers;
 }
 
+export const placeServersDelay = 1000;
+
 /**
  * This endpoint has a rate limit, so this function may take some time to complete.
  */
@@ -241,7 +243,7 @@ export async function* getAllPlaceServers<Id extends number | string>(
 
         yield placeServers.data!;
 
-        await sleep(500);
+        await sleep(placeServersDelay);
     }
 }
 
