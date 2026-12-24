@@ -47,7 +47,7 @@ export function Place({
             <PlayButton href={getLaunchURI(id)} />
             <div className="space" />
             <ServerList
-                placeId={id}
+                placeId={placeServersData.placeId}
                 servers={placeServersData.servers}
                 loading={placeServersData.loading}
             />

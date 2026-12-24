@@ -141,6 +141,7 @@ export function PlacesList({
                             loading: placeServersData.loading.includes(
                                 placeInfo.id,
                             ),
+                            placeId: placeInfo.id,
                             servers: placeServersData.servers.get(placeInfo.id),
                         }}
                         thumbnail={getPlaceThumbnail(placeInfo.id, thumbnails)}
