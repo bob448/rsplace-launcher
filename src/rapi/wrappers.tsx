@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { setQueryParamIfDefined } from "../utils/queryParams.ts";
 import { ensureOk } from "../utils/response.ts";
-import { minute, sleep } from "../utils/sleep.ts";
+import { sleep } from "../utils/sleep.ts";
 import {
     placeServersEndpoint,
     placeToUniverseEndpoint,
@@ -195,7 +195,8 @@ export async function getPlaceServers(
     return (await response.json()) as PlaceServers;
 }
 
-export const placeServersDelay = 5000;
+export const placeServersDelay = 300;
+export const placeServersRateLimitDelay = 45 * 1000;
 
 /**
  * This endpoint has a rate limit, so this function may take some time to complete.
@@ -223,7 +224,7 @@ export async function* getAllPlaceServers<Id extends number | string>(
     // status code 429 means rate limited for this endpoint.
     // when rate limited, a minute has to go by before another request is made.
     while (cursor || response.status == 429) {
-        if (response.status == 429) await sleep(minute);
+        if (response.status == 429) await sleep(placeServersRateLimitDelay);
 
         response = await requestPlaceServers(
             placeId,
