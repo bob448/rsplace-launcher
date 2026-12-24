@@ -195,7 +195,7 @@ export async function getPlaceServers(
     return (await response.json()) as PlaceServers;
 }
 
-export const placeServersDelay = 1000;
+export const placeServersDelay = 5000;
 
 /**
  * This endpoint has a rate limit, so this function may take some time to complete.

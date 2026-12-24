@@ -3,11 +3,12 @@ import { Server } from "./Server/Server.tsx";
 import "./ServerList.css";
 
 export interface ServerListArgs {
+    placeId: number;
     servers?: PlaceServersItem[];
     loading: boolean;
 }
 
-export function ServerList({ servers, loading }: ServerListArgs) {
+export function ServerList({ placeId, servers, loading }: ServerListArgs) {
     return (
         <div className="server-list-container">
             {(() => {
@@ -20,7 +21,10 @@ export function ServerList({ servers, loading }: ServerListArgs) {
                             <h2>Servers:</h2> <hr />
                             {servers.map((placeServer, index) => (
                                 <div className="server-container" key={index}>
-                                    <Server placeServer={placeServer} />
+                                    <Server
+                                        placeId={placeId}
+                                        placeServer={placeServer}
+                                    />
                                 </div>
                             ))}
                         </>
