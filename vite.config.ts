@@ -24,6 +24,11 @@ export default defineConfig({
                 changeOrigin: true,
                 rewrite: (path) => path.replace(/^\/roblox\/thumbnails/, ""),
             },
+            "/roblox/games": {
+                target: "https://games.roblox.com",
+                changeOrigin: true,
+                rewrite: (path) => path.replace(/^\/roblox\/games/, ""),
+            },
         },
     },
     plugins: [react()],

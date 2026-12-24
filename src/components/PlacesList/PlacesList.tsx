@@ -1,12 +1,21 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+import { useState, useEffect, type ReactNode } from "react";
 import type {
+    PlaceServersItem,
     ThumbnailBatchResponse,
-    UniversePlaces,
 } from "../../rapi/schema.ts";
+import { getAllPlaceServers, type UniverseInfo } from "../../rapi/wrappers.tsx";
+import { sleep } from "../../utils/sleep.ts";
+import type {
+    PlaceServersData,
+    PlaceServersLoadingData,
+} from "../AppBody/AppBody.tsx";
 import { Place } from "../Place/Place.tsx";
 import "./PlacesList.css";
 
 export interface PlacesListArgs {
-    universePlaces: UniversePlaces;
+    setErrorMessage: (msg: ReactNode) => void;
+    universeInfo: UniverseInfo;
     thumbnails: ThumbnailBatchResponse;
 }
 
@@ -24,15 +33,114 @@ function getPlaceThumbnail(
     return thumbnail.imageUrl;
 }
 
-export function PlacesList({ universePlaces, thumbnails }: PlacesListArgs) {
+export function PlacesList({
+    universeInfo,
+    setErrorMessage,
+    thumbnails,
+}: PlacesListArgs) {
+    const [placeServersData, setPlaceServersData] = useState<PlaceServersData>({
+        loading: [],
+        servers: new Map(),
+    });
+    const [placeServersLoadingData, setPlaceServersLoadingData] =
+        useState<PlaceServersLoadingData>({
+            placeIndex: 0,
+        });
+
+    function getPlaceServersGenerator(
+        placeIndex: number,
+    ): AsyncGenerator<PlaceServersItem[]> | undefined {
+        const id = universeInfo?.places?.data[placeIndex]?.id;
+
+        if (!id) return undefined;
+
+        try {
+            return getAllPlaceServers(id, 0, undefined, 100);
+        } catch (err) {
+            setErrorMessage(
+                <>
+                    Error while getting place {id}'s servers: "{String(err)}"
+                </>,
+            );
+            return;
+        }
+    }
+
+    function onUniverseInfoChanged() {
+        if (!universeInfo || !universeInfo.places) return;
+
+        (async () => {
+            setPlaceServersData({
+                ...placeServersData,
+                loading: universeInfo!.places!.data.map(
+                    (placeInfo) => placeInfo.id,
+                ),
+            });
+
+            setPlaceServersLoadingData({
+                placeIndex: 0,
+                placeServersGenerator: getPlaceServersGenerator(0),
+            });
+        })();
+    }
+    function onPlaceServersLoadingDataChanged() {
+        const hasId =
+            universeInfo &&
+            universeInfo.places &&
+            universeInfo.places.data[placeServersLoadingData.placeIndex];
+
+        if (!placeServersLoadingData.placeServersGenerator || !hasId) return;
+
+        const id =
+            universeInfo!.places!.data[placeServersLoadingData.placeIndex].id;
+
+        const newFoundServers = new Map(placeServersData.servers);
+        const storedFoundServers = placeServersData.servers.get(id) || [];
+
+        (async () => {
+            for await (const foundServers of placeServersLoadingData.placeServersGenerator!) {
+                newFoundServers.set(id, [
+                    ...storedFoundServers,
+                    ...foundServers,
+                ]);
+
+                setPlaceServersData({
+                    loading: placeServersData.loading.includes(id)
+                        ? placeServersData.loading.filter(
+                              (loadingId) => loadingId != id,
+                          )
+                        : placeServersData.loading,
+                    servers: newFoundServers,
+                });
+            }
+
+            // avoid server list rate limit
+            await sleep(500);
+
+            setPlaceServersLoadingData({
+                placeIndex: placeServersLoadingData.placeIndex + 1,
+                placeServersGenerator: getPlaceServersGenerator(
+                    placeServersLoadingData.placeIndex + 1,
+                ),
+            });
+        })();
+    }
+
+    useEffect(onUniverseInfoChanged, [universeInfo]);
+    useEffect(onPlaceServersLoadingDataChanged, [placeServersLoadingData]);
+
     return (
         <div className="places-list">
-            {universePlaces.data.map((placeInfo, index) => (
+            {universeInfo?.places?.data.map((placeInfo, index) => (
                 <div className="place-container" key={index}>
                     <Place
-                        name={placeInfo.name}
-                        description={placeInfo.description}
-                        placeId={placeInfo.id}
+                        placeInfo={placeInfo}
+                        placeServersData={{
+                            loading: placeServersData.loading.includes(
+                                placeInfo.id,
+                            ),
+                            servers: placeServersData.servers.get(placeInfo.id),
+                        }}
                         thumbnail={getPlaceThumbnail(placeInfo.id, thumbnails)}
                     />
                 </div>

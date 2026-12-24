@@ -1,0 +1,53 @@
+.play-button {
+    img {
+        width: 30px;
+
+        transition: transform 200ms ease;
+    }
+
+    display: block;
+
+    text-align: center;
+    align-content: center;
+
+    background-image: linear-gradient(
+        40deg,
+        var(--play-button-gradient-color1),
+        var(--play-button-gradient-color2)
+    );
+    border-radius: 5px;
+
+    margin-top: 10px;
+
+    height: 50px;
+    width: 100%;
+    min-width: 50px;
+
+    transition:
+        --play-button-gradient-color1 300ms ease,
+        --play-button-gradient-color2 300ms ease;
+}
+.play-button:hover {
+    --play-button-gradient-color1: cornflowerblue;
+    --play-button-gradient-color2: rgb(155, 224, 141);
+
+    img {
+        transform: scale(1.1);
+    }
+}
+.play-button:active {
+    img {
+        transform: scale(0.9);
+    }
+}
+
+@property --play-button-gradient-color1 {
+    syntax: "<color>";
+    initial-value: cornflowerblue;
+    inherits: false;
+}
+@property --play-button-gradient-color2 {
+    syntax: "<color>";
+    initial-value: rgb(177, 203, 218);
+    inherits: false;
+}

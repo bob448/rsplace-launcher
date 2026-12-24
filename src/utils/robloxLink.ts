@@ -4,3 +4,9 @@ export function getGamePage(placeId: number | string): string {
 export function getLaunchURI(placeId: number | string): string {
     return `roblox://experiences/start?placeId=${placeId}`;
 }
+export function getServerLaunchURI(
+    placeId: number | string,
+    serverId: string,
+): string {
+    return `roblox://experiences/start?placeId=${placeId}&gameInstanceId=${serverId}`;
+}

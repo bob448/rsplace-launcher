@@ -45,3 +45,29 @@ export interface UniversePlaces {
     nextPageCursor?: string;
     data: UniversePlacesItem[];
 }
+
+export interface PlaceServersItem {
+    id: string;
+    maxPlayers: number;
+    playing: number;
+    playerTokens: string[];
+    players: {
+        id: number;
+        name: string;
+        displayName: string;
+        playerToken: string;
+    }[];
+    fps: number;
+    friendCount: number;
+}
+export interface PlaceServersError {
+    code: number;
+    message: string;
+}
+
+export interface PlaceServers {
+    previousPageCursor?: string;
+    nextPageCursor?: string;
+    data?: PlaceServersItem[];
+    errors?: PlaceServersError[];
+}

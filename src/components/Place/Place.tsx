@@ -1,24 +1,29 @@
-import playButton from "../../assets/play-button.svg";
+import { type UniversePlacesItem } from "../../rapi/schema.ts";
 import { getGamePage, getLaunchURI } from "../../utils/robloxLink.ts";
 import "./Place.css";
+import { PlayButton } from "./PlayButton.tsx";
+import { ServerList, type ServerListArgs } from "./ServerList/ServerList.tsx";
 
 const contentDeletedImage =
     "https://tr.rbxcdn.com/180DAY-bf1881b149316a631dd88707c64bd21f/768/432/UnapprovedImage/Jpeg/noFilter";
 
 export interface PlaceArgs {
-    placeId: number | string;
+    placeInfo: UniversePlacesItem;
+    placeServersData: ServerListArgs;
     thumbnail?: string;
-    name: string;
-    description: string;
 }
 
-export function Place({ placeId, thumbnail, name, description }: PlaceArgs) {
+export function Place({
+    placeInfo: { name, description, id },
+    placeServersData,
+    thumbnail,
+}: PlaceArgs) {
     return (
         <div className="place">
             <h1>
                 "{name}" (
-                <a target="_blank" href={getGamePage(placeId)}>
-                    {placeId}
+                <a target="_blank" href={getGamePage(id)}>
+                    {id}
                 </a>
                 )
             </h1>
@@ -39,9 +44,11 @@ export function Place({ placeId, thumbnail, name, description }: PlaceArgs) {
                         : `"${description}"`}
                 </p>
             </div>
-            <a href={getLaunchURI(placeId)} className="play-button">
-                <img src={playButton} />
-            </a>
+            <ServerList
+                servers={placeServersData.servers}
+                loading={placeServersData.loading}
+            />
+            <PlayButton href={getLaunchURI(id)} />
         </div>
     );
 }
