@@ -1,5 +1,5 @@
-import type { PlaceServersItem } from "../../../../rapi/schema.ts";
-import { getServerLaunchURI } from "../../../../utils/robloxLink.ts";
+import type { PlaceServersItem } from "internal-roblox-api/schema";
+import { getServerLaunchURI } from "internal-roblox-api/link";
 import { PlayButton } from "../../PlayButton.tsx";
 import "./Server.css";
 

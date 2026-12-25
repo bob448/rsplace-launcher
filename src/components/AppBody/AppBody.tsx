@@ -1,16 +1,18 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 
 import { useEffect, useState, type ReactNode } from "react";
-import type { PlaceServersItem } from "../../rapi/schema.ts";
-import { getPlaceId } from "../../utils/placeUrl.ts";
+import {
+    type PlaceServersItem,
+    getGamePage,
+    getPlaceId,
+} from "../../rapi/index.ts";
 import { ErrorMessage } from "../ErrorMessage/ErrorMessage.tsx";
 import { NotFoundMessage } from "../ErrorMessage/NotFoundMessage.tsx";
 import "./AppBody.css";
 import { PlacesList } from "../PlacesList/PlacesList.tsx";
-import { getGamePage } from "../../utils/robloxLink.ts";
-import { getUniverseInfo, type UniverseInfo } from "../../rapi/wrappers.tsx";
+import { getUniverseInfo, type UniverseInfo } from "../../utils/universe.tsx";
 
-const placeId = getPlaceId();
+const placeId = getPlaceId(location.href);
 
 let didInit: boolean = false;
 

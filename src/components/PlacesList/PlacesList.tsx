@@ -4,19 +4,16 @@ import { useState, useEffect, type ReactNode } from "react";
 import type {
     PlaceServersItem,
     ThumbnailBatchResponse,
-} from "../../rapi/schema.ts";
-import {
-    getAllPlaceServers,
-    placeServersDelay,
-    type UniverseInfo,
-} from "../../rapi/wrappers.tsx";
-import { sleep } from "../../utils/sleep.ts";
+} from "../../rapi/index.ts";
+import { getAllPlaceServers, placeServersDelay } from "../../rapi/index.ts";
+import { sleep } from "internal-roblox-api/utils/sleep";
 import type {
     PlaceServersData,
     PlaceServersLoadingData,
 } from "../AppBody/AppBody.tsx";
 import { Place } from "../Place/Place.tsx";
 import "./PlacesList.css";
+import type { UniverseInfo } from "../../utils/universe.tsx";
 
 export interface PlacesListArgs {
     setErrorMessage: (msg: ReactNode) => void;

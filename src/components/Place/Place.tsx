@@ -1,5 +1,5 @@
-import { type UniversePlacesItem } from "../../rapi/schema.ts";
-import { getGamePage, getLaunchURI } from "../../utils/robloxLink.ts";
+import { type UniversePlacesItem } from "../../rapi/index.ts";
+import { getGamePage, getLaunchURI } from "../../rapi/index.ts";
 import "./Place.css";
 import { PlayButton } from "./PlayButton.tsx";
 import { ServerList, type ServerListArgs } from "./ServerList/ServerList.tsx";

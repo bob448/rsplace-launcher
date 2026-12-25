@@ -1,4 +1,4 @@
-import type { PlaceServersItem } from "../../../rapi/schema.ts";
+import type { PlaceServersItem } from "../../../rapi/index.ts";
 import { Server } from "./Server/Server.tsx";
 import "./ServerList.css";
 
