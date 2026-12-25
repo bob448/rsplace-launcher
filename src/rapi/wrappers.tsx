@@ -231,7 +231,7 @@ export async function* getAllPlaceServers<Id extends number | string>(
             serverType,
             orderBy,
             limit,
-            undefined,
+            cursor,
             excludeFullGames,
         );
 
