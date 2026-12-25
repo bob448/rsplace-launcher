@@ -57,7 +57,7 @@ export function PlacesList({
         if (!id) return undefined;
 
         try {
-            return getAllPlaceServers(id, 0, undefined, 100);
+            return getAllPlaceServers(id, 0, false, undefined, undefined, 100);
         } catch (err) {
             setErrorMessage(
                 <>

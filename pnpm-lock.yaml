@@ -52,8 +52,8 @@ importers:
         specifier: ^17.15.1
         version: 17.15.1
       internal-roblox-api:
-        specifier: 1.0.3
-        version: 1.0.3
+        specifier: 1.0.7
+        version: 1.0.7
       typescript:
         specifier: ~6.0.3
         version: 6.0.3
@@ -865,8 +865,8 @@ packages:
     resolution: {integrity: sha512-JmXMZ6wuvDmLiHEml9ykzqO6lwFbof0GG4IkcGaENdCRDDmMVnny7s5HsIgHCbaq0w2MyPhDqkhTUgS2LU2PHA==}
     engines: {node: '>=0.8.19'}
 
-  internal-roblox-api@1.0.3:
-    resolution: {integrity: sha512-OPaj+vRZm+ZPLl9F/JC3F1OSXXPy7Zyks44Dkihi9iSBIIa+MzWOETPUCgpMZ0500rROADH/lnCCjknxpT16nQ==}
+  internal-roblox-api@1.0.7:
+    resolution: {integrity: sha512-PRZ0miznHdAhr4qAs0n8+Ous/EPKdAlbOrb3DUFl89oTneu0M+AicPfGOwtV3AI1bcpRaDxEEeXOJeZnU6MVAQ==}
 
   is-extglob@2.1.1:
     resolution: {integrity: sha512-SbKbANkN603Vi4jEZv49LeVJMn4yGwsbzZworEoyEiutsN3nJYdbO36zfhGJ6QEDpOZIFkDtnq5JRxmvl3jsoQ==}
@@ -2057,7 +2057,7 @@ snapshots:
 
   imurmurhash@0.1.4: {}
 
-  internal-roblox-api@1.0.3: {}
+  internal-roblox-api@1.0.7: {}
 
   is-extglob@2.1.1: {}
 
