@@ -52,8 +52,8 @@ importers:
         specifier: ^17.15.1
         version: 17.15.1
       internal-roblox-api:
-        specifier: github:bob448/internal-roblox-api
-        version: https://codeload.github.com/bob448/internal-roblox-api/tar.gz/eb6c2f423feca1db0efd68663ec793141a01ff3d
+        specifier: 1.0.3
+        version: 1.0.3
       typescript:
         specifier: ~6.0.3
         version: 6.0.3
@@ -865,9 +865,8 @@ packages:
     resolution: {integrity: sha512-JmXMZ6wuvDmLiHEml9ykzqO6lwFbof0GG4IkcGaENdCRDDmMVnny7s5HsIgHCbaq0w2MyPhDqkhTUgS2LU2PHA==}
     engines: {node: '>=0.8.19'}
 
-  internal-roblox-api@https://codeload.github.com/bob448/internal-roblox-api/tar.gz/eb6c2f423feca1db0efd68663ec793141a01ff3d:
-    resolution: {gitHosted: true, integrity: sha512-eFPen7VHFESUpXwplDi8JEnpXoxQftwvLGdG3HyoPs7lSn2t2z6NKNsUizNmJGIf3Ks/jIa+U0T8AAl+d0L32A==, tarball: https://codeload.github.com/bob448/internal-roblox-api/tar.gz/eb6c2f423feca1db0efd68663ec793141a01ff3d}
-    version: 1.0.3
+  internal-roblox-api@1.0.3:
+    resolution: {integrity: sha512-OPaj+vRZm+ZPLl9F/JC3F1OSXXPy7Zyks44Dkihi9iSBIIa+MzWOETPUCgpMZ0500rROADH/lnCCjknxpT16nQ==}
 
   is-extglob@2.1.1:
     resolution: {integrity: sha512-SbKbANkN603Vi4jEZv49LeVJMn4yGwsbzZworEoyEiutsN3nJYdbO36zfhGJ6QEDpOZIFkDtnq5JRxmvl3jsoQ==}
@@ -2058,7 +2057,7 @@ snapshots:
 
   imurmurhash@0.1.4: {}
 
-  internal-roblox-api@https://codeload.github.com/bob448/internal-roblox-api/tar.gz/eb6c2f423feca1db0efd68663ec793141a01ff3d: {}
+  internal-roblox-api@1.0.3: {}
 
   is-extglob@2.1.1: {}
 

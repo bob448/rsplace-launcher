@@ -1,2 +1,2 @@
-allowBuilds:
-    "internal-roblox-api@https://codeload.github.com/bob448/internal-roblox-api/tar.gz/eb6c2f423feca1db0efd68663ec793141a01ff3d": true
+minimumReleaseAgeExclude:
+  - internal-roblox-api@0.0.0-stage || 1.0.3
