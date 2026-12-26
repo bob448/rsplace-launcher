@@ -38,11 +38,7 @@ function getPlaceThumbnail(
     return thumbnail.imageUrl;
 }
 
-export function PlacesList({
-    universeInfo,
-    setErrorMessage,
-    thumbnails,
-}: PlacesListArgs) {
+export function PlacesList({ universeInfo, thumbnails }: PlacesListArgs) {
     const [placeServersData, setPlaceServersData] = useState<PlaceServersData>({
         loading: [],
         servers: new Map(),
@@ -62,10 +58,8 @@ export function PlacesList({
         try {
             return getAllPlaceServers(id, 0, false, undefined, undefined, 100);
         } catch (err) {
-            setErrorMessage(
-                <>
-                    Error while getting place {id}'s servers: "{String(err)}"
-                </>,
+            console.error(
+                `error while getting place id ${id}'s servers: "${err}"`,
             );
             return;
         }
@@ -102,17 +96,27 @@ export function PlacesList({
         const newFoundServers = new Map(placeServersData.servers);
         const storedFoundServers = placeServersData.servers.get(id) || [];
 
-        for await (const foundServers of placeServersLoadingData.placeServersGenerator!) {
-            newFoundServers.set(id, [...storedFoundServers, ...foundServers]);
+        try {
+            for await (const foundServers of placeServersLoadingData.placeServersGenerator!) {
+                newFoundServers.set(id, [
+                    ...storedFoundServers,
+                    ...foundServers,
+                ]);
 
-            setPlaceServersData({
-                loading: placeServersData.loading.includes(id)
-                    ? placeServersData.loading.filter(
-                          (loadingId) => loadingId != id,
-                      )
-                    : placeServersData.loading,
-                servers: newFoundServers,
-            });
+                setPlaceServersData({
+                    loading: placeServersData.loading.includes(id)
+                        ? placeServersData.loading.filter(
+                              (loadingId) => loadingId != id,
+                          )
+                        : placeServersData.loading,
+                    servers: newFoundServers,
+                });
+            }
+        } catch (err) {
+            console.error(
+                `error while getting place id ${id}'s servers: "${err}"`,
+            );
+            return;
         }
 
         // avoid server list rate limit
