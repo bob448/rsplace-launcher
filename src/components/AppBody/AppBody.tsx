@@ -1,11 +1,7 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 
 import { useEffect, useState, type ReactNode } from "react";
-import {
-    type PlaceServersItem,
-    getGamePage,
-    getPlaceId,
-} from "../../rapi/index.ts";
+import { getGamePage, getPlaceId } from "../../rapi/index.ts";
 import { ErrorMessage } from "../ErrorMessage/ErrorMessage.tsx";
 import { NotFoundMessage } from "../ErrorMessage/NotFoundMessage.tsx";
 import "./AppBody.css";
@@ -15,15 +11,6 @@ import { getUniverseInfo, type UniverseInfo } from "../../utils/universe.tsx";
 const placeId = getPlaceId(location.href);
 
 let didInit: boolean = false;
-
-export interface PlaceServersData {
-    loading: number[];
-    servers: Map<number, PlaceServersItem[]>;
-}
-export interface PlaceServersLoadingData {
-    placeIndex: number;
-    placeServersGenerator?: AsyncGenerator<PlaceServersItem[]>;
-}
 
 export function AppBody() {
     const [universeInfo, setUniverseInfo] = useState<UniverseInfo>({});

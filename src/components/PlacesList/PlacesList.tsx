@@ -10,18 +10,17 @@ import {
     getAllPlaceServers,
 } from "../../rapi/index.ts";
 import { sleep } from "internal-roblox-api/utils/sleep";
-import type {
-    PlaceServersData,
-    PlaceServersLoadingData,
-} from "../AppBody/AppBody.tsx";
 import { Place } from "../Place/Place.tsx";
 import "./PlacesList.css";
 import type { UniverseInfo } from "../../utils/universe.tsx";
 
-export interface PlacesListArgs {
-    setErrorMessage: (msg: ReactNode) => void;
-    universeInfo: UniverseInfo;
-    thumbnails: ThumbnailBatchResponse;
+export interface PlaceServersData {
+    loading: number[];
+    servers: Map<number, PlaceServersItem[]>;
+}
+export interface PlaceServersLoadingData {
+    placeIndex: number;
+    placeServersGenerator?: AsyncGenerator<PlaceServersItem[]>;
 }
 
 function getPlaceThumbnail(
@@ -36,6 +35,12 @@ function getPlaceThumbnail(
     if (!thumbnail) return undefined;
 
     return thumbnail.imageUrl;
+}
+
+export interface PlacesListArgs {
+    setErrorMessage: (msg: ReactNode) => void;
+    universeInfo: UniverseInfo;
+    thumbnails: ThumbnailBatchResponse;
 }
 
 export function PlacesList({ universeInfo, thumbnails }: PlacesListArgs) {
