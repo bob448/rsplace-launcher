@@ -5,7 +5,10 @@ import type {
     PlaceServersItem,
     ThumbnailBatchResponse,
 } from "../../rapi/index.ts";
-import { getAllPlaceServers, placeServersDelay } from "../../rapi/index.ts";
+import {
+    defaultPlaceServersDelay,
+    getAllPlaceServers,
+} from "../../rapi/index.ts";
 import { sleep } from "internal-roblox-api/utils/sleep";
 import type {
     PlaceServersData,
@@ -113,7 +116,7 @@ export function PlacesList({
         }
 
         // avoid server list rate limit
-        await sleep(placeServersDelay);
+        await sleep(defaultPlaceServersDelay.delayMs);
 
         setPlaceServersLoadingData({
             placeIndex: placeServersLoadingData.placeIndex + 1,
