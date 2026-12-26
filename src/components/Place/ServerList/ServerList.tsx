@@ -1,4 +1,5 @@
 import type { PlaceServersItem } from "../../../rapi/index.ts";
+import { ErrorBoundary } from "../../ErrorBoundary/ErrorBoundary.tsx";
 import { Server } from "./Server/Server.tsx";
 import "./ServerList.css";
 
@@ -20,12 +21,14 @@ export function ServerList({ placeId, servers, loading }: ServerListArgs) {
                         <>
                             <h2>Servers:</h2> <hr />
                             {servers.map((placeServer, index) => (
-                                <div className="server-container" key={index}>
-                                    <Server
-                                        placeId={placeId}
-                                        placeServer={placeServer}
-                                    />
-                                </div>
+                                <ErrorBoundary key={index}>
+                                    <div className="server-container">
+                                        <Server
+                                            placeId={placeId}
+                                            placeServer={placeServer}
+                                        />
+                                    </div>
+                                </ErrorBoundary>
                             ))}
                         </>
                     );
